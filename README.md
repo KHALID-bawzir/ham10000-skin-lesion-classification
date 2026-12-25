@@ -114,7 +114,20 @@ The main preprocessing steps included:
 
 ### Data Splitting
 
-To reduce the risk of data leakage, `StratifiedGroupKFold` was used with `lesion_id` as the grouping variable.
+To eliminate lesion-level data leakage, `StratifiedGroupKFold` was used with `lesion_id` as the grouping variable. The split was verified programmatically by checking that the intersections of lesion IDs between the training, validation, and test sets are empty:
+
+```python
+groups = [set(d["lesion_id"]) for d in (train_df, val_df, test_df)]
+assert not (groups[0] & groups[1] or groups[0] & groups[2] or groups[1] & groups[2])
+
+print("\nNo lesion overlap")
+```
+
+Output:
+
+```text
+No lesion overlap
+```
 
 This ensures that images belonging to the same lesion are kept within the same subset rather than being distributed across training, validation, and test sets.
 
