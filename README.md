@@ -1,3 +1,5 @@
+![Skin Lesion Classification](assets/banner.png)
+
 # HAM10000 Skin Lesion Classification
 
 A deep learning project for multi-class skin lesion classification using the **HAM10000 dataset**. This project explores multiple deep learning architectures, experiments with training strategies and data augmentation, compares individual model performance, and combines the strongest models using an ensemble approach.
