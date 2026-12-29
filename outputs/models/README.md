@@ -2,7 +2,7 @@
 
 The trained weights are not stored on GitHub because of their size. They are hosted on Hugging Face:
 
-**https://huggingface.co/HF_USERNAME/skin-lesion-classification**
+**https://huggingface.co/KHD611/skin-lesion-classification_models**
 
 | File | Architecture |
 |---|---|
